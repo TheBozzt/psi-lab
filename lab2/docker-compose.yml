@@ -2,8 +2,10 @@ services:
   server:
     container_name: z38_server
     build: ./server
-    image: z38_server_1c
+    image: z38_server_2b
     tty: true
+    cap_add:
+      - NET_ADMIN
     networks:
       z38_network:
         ipv4_address: 172.21.38.10
@@ -11,12 +13,14 @@ services:
   client:
     container_name: z38_client
     build: ./client
-    image: z38_client_1c
+    image: z38_client_2b
     tty: true
     stdin_open: true
+    cap_add:
+      - NET_ADMIN
     depends_on:
       - server
-    command: ["172.21.38.10"]
+    command: ["python", "-u", "./client.py", "172.21.38.10", "8080"]
     networks:
       - z38_network
 
