@@ -13,7 +13,7 @@ docker network create --subnet=172.21.38.0/24 z38_network
 1. **Zbudowanie obrazu servera oraz uruchomienie w tle:**
 
    ```bash
-   docker compose up -d --build server
+   docker compose up -d --build
    ```
 
 2. **Uruchomienie testów różnych wartości packet loss:**
