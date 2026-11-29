@@ -6,7 +6,7 @@ HOST = "127.0.0.1"
 PORT = 8080
 TIMEOUT = 0.5
 DATAGRAM_SIZE = 512
-NUM_MESSAGES = 2
+NUM_MESSAGES = 10
 HEADER_SIZE = 5  # 1B seq + 4B timestamp
 PAYLOAD_SIZE = DATAGRAM_SIZE - HEADER_SIZE
 
@@ -75,7 +75,7 @@ def main() -> None:
 
         for i in range(NUM_MESSAGES):
             timestamp = int(time.time())
-            datagrams, next_seq = build_datagram(seq, timestamp, "A" * 1015)
+            datagrams, next_seq = build_datagram(seq, timestamp, "A" * 1315)
 
             for j, datagram in enumerate(datagrams):
                 seq = datagram[0]

@@ -13,7 +13,7 @@ for loss in "${LOSS_RATES[@]}"; do
     echo ""
     echo "Test dla straty $loss"
 
-    # czyszczenie regół
+    # czyszczenie reguł
     docker exec z38_client_test tc qdisc del dev eth0 root 2>/dev/null
 
     # dodanie gubienia
